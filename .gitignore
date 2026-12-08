@@ -1,0 +1,19 @@
+# Real device configuration and secrets
+kindle-token/etc/config.env
+kindle-token/etc/secrets.env
+
+# Runtime state
+kindle-token/var/
+*.log
+*.raw
+*.pbm
+*.pid
+
+# Python cache (optional server files are not part of this repo)
+__pycache__/
+*.pyc
+
+# Editor / OS
+.DS_Store
+.vscode/
+.idea/

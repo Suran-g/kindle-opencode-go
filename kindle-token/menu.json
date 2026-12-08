@@ -1,0 +1,42 @@
+{
+  "items": [
+    {
+      "name": "OpenCode Go",
+      "priority": 1,
+      "items": [
+        {
+          "name": "Start dashboard (kiosk)",
+          "priority": 1,
+          "action": "/bin/sh",
+          "params": "/mnt/us/extensions/kindle-token/bin/start.sh",
+          "exitmenu": true,
+          "status": false
+        },
+        {
+          "name": "Refresh now",
+          "priority": 2,
+          "action": "/bin/sh",
+          "params": "/mnt/us/extensions/kindle-token/bin/refresh.sh",
+          "exitmenu": false,
+          "status": false
+        },
+        {
+          "name": "Stop / restore Kindle",
+          "priority": 3,
+          "action": "/bin/sh",
+          "params": "/mnt/us/extensions/kindle-token/bin/stop.sh",
+          "exitmenu": true,
+          "status": false
+        },
+        {
+          "name": "Show status",
+          "priority": 4,
+          "action": "/bin/sh",
+          "params": "/mnt/us/extensions/kindle-token/bin/status.sh",
+          "exitmenu": false,
+          "status": false
+        }
+      ]
+    }
+  ]
+}
