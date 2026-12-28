@@ -225,6 +225,7 @@ eips -g /tmp/kindle-token-dash.png
     │   ├── dash.awk
     │   ├── settings.awk
     │   ├── touch.awk
+    │   ├── pidutil.sh
     │   ├── local_render.sh
     │   ├── start.sh
     │   ├── stop.sh

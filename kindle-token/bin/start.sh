@@ -4,6 +4,7 @@ set -u
 export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 BASE=$(CDPATH= cd "$(dirname "$0")/.." && pwd)
 . "$BASE/etc/config.env"
+. "$BASE/bin/pidutil.sh"
 
 PIDFILE="$BASE/var/dashboard.pid"
 LOG="$BASE/var/dashboard.log"
@@ -13,10 +14,11 @@ log() { echo "$(date '+%Y-%m-%d %H:%M:%S') $*" >>"$LOG"; }
 
 if [ -f "$PIDFILE" ]; then
     PID=$(cat "$PIDFILE" 2>/dev/null || echo 0)
-    if [ "${PID:-0}" -gt 0 ] && kill -0 "$PID" 2>/dev/null; then
+    if is_dashboard_pid "$PID"; then
         log "already running pid=$PID"
         exit 0
     fi
+    log "ignoring stale pidfile pid=${PID:-0}"
     rm -f "$PIDFILE"
 fi
 
@@ -31,8 +33,9 @@ echo $! >"$PIDFILE"
 sleep 1
 
 PID=$(cat "$PIDFILE" 2>/dev/null || echo 0)
-if [ "${PID:-0}" -le 0 ] || ! kill -0 "$PID" 2>/dev/null; then
-    log "loop failed to start"
+if ! is_dashboard_pid "$PID"; then
+    log "loop failed to start pid=${PID:-0}"
+    rm -f "$PIDFILE"
     exit 1
 fi
 
@@ -45,7 +48,7 @@ if [ -x /usr/bin/evtest ] && [ -x /usr/bin/script ]; then
     nohup setsid /bin/sh "$BASE/bin/touchd.sh" >>"$LOG" 2>&1 &
     sleep 1
     TPID=$(cat /tmp/kindle-token-touchd.pid 2>/dev/null || echo 0)
-    if [ "${TPID:-0}" -gt 0 ] && kill -0 "$TPID" 2>/dev/null; then
+    if is_touchd_pid "$TPID"; then
         log "touchd started pid=$TPID"
     else
         log "touchd failed to start"

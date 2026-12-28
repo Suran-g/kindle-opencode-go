@@ -12,7 +12,10 @@ echo $$ >"$PIDFILE"
 log() { echo "$(date '+%Y-%m-%d %H:%M:%S') $*" >>"$LOG"; }
 
 cleanup() {
-    rm -f "$PIDFILE"
+    CURRENT=$(cat "$PIDFILE" 2>/dev/null || echo 0)
+    if [ "${CURRENT:-0}" = "$$" ]; then
+        rm -f "$PIDFILE"
+    fi
     lipc-set-prop com.lab126.powerd preventScreenSaver 0 >/dev/null 2>&1 || true
     if [ "${STOP_FRAMEWORK:-0}" = "1" ]; then
         start lab126_gui >/dev/null 2>&1 || true
