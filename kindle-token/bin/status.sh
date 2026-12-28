@@ -4,6 +4,7 @@ set -u
 export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 BASE=$(CDPATH= cd "$(dirname "$0")/.." && pwd)
 . "$BASE/etc/config.env"
+. "$BASE/bin/pidutil.sh"
 [ -f "$BASE/etc/secrets.env" ] && . "$BASE/etc/secrets.env"
 
 OUT="/mnt/us/documents/kindle-token-status.txt"
@@ -15,7 +16,7 @@ PIDFILE="$BASE/var/dashboard.pid"
     if [ -f "$PIDFILE" ]; then
         PID=$(cat "$PIDFILE" 2>/dev/null || echo 0)
         echo "pid: $PID"
-        if [ "${PID:-0}" -gt 0 ] && kill -0 "$PID" 2>/dev/null; then
+        if is_dashboard_pid "$PID"; then
             echo "running: yes"
         else
             echo "running: no"
@@ -35,7 +36,11 @@ PIDFILE="$BASE/var/dashboard.pid"
     fi
     TOUCHPID=$(cat /tmp/kindle-token-touchd.pid 2>/dev/null || echo 0)
     echo "touchd: $TOUCHPID"
-    [ "${TOUCHPID:-0}" -gt 0 ] && kill -0 "$TOUCHPID" 2>/dev/null && echo "touchd running: yes" || echo "touchd running: no"
+    if is_touchd_pid "$TOUCHPID"; then
+        echo "touchd running: yes"
+    else
+        echo "touchd running: no"
+    fi
     echo "--- log tail ---"
     tail -n 30 "$BASE/var/dashboard.log" 2>/dev/null
 } >"$OUT"

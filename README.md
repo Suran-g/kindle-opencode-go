@@ -231,6 +231,7 @@ The dashboard is a bitmap; there is no HTML, CSS, or browser involved.
     │   ├── dash.awk
     │   ├── settings.awk
     │   ├── touch.awk
+    │   ├── pidutil.sh
     │   ├── local_render.sh
     │   ├── start.sh
     │   ├── stop.sh
